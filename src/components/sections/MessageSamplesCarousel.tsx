@@ -47,9 +47,10 @@ const MessageSamplesCarousel = () => {
           className="w-full max-w-5xl mx-auto"
           opts={{
             align: "start",
-            loop: false,
+            loop: true,
             skipSnaps: false,
             dragFree: false,
+            slidesToScroll: 1,
           }}
         >
           <CarouselContent className="-ml-2 md:-ml-4">
