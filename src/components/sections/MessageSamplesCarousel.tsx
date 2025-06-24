@@ -15,7 +15,7 @@ const MessageSamplesCarousel = () => {
     {
       id: 2,
       title: "Email Verification", 
-      message: "Can you also confirm I took email address down correctly? Sometimes long sequences get garbled, I'm sorry if I made any error: \"{email@address.com}\" Reply with a correction to your email or indicate \"yes\"."
+      message: "This is Gabby, Can you confirm I took your email address down correctly? Sometimes long sequences get garbled, I'm sorry if I made any error: \"{email@address.com}\" Reply with a correction to your email or indicate \"yes\"."
     },
     {
       id: 3,
@@ -62,7 +62,7 @@ const MessageSamplesCarousel = () => {
                     </Badge>
                     <h4 className="font-semibold text-sm">{sample.title}</h4>
                   </div>
-                  <AspectRatio ratio={9/16.575} className="bg-gradient-to-b from-gray-900 to-black rounded-[3rem] p-1 shadow-2xl">
+                  <AspectRatio ratio={9/14.089} className="bg-gradient-to-b from-gray-900 to-black rounded-[3rem] p-1 shadow-2xl">
                     <div className="w-full h-full bg-black rounded-[2.5rem] relative overflow-hidden">
                       {/* iPhone Screen Bezel */}
                       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
@@ -94,7 +94,7 @@ const MessageSamplesCarousel = () => {
                         <div className="flex-1 flex flex-col justify-start">
                           {/* Opt-in Confirmation Message */}
                           <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3 mb-2 max-w-[85%]">
-                            <p className="text-sm text-gray-900 leading-relaxed">This is Gabby. Can you confirm you have opted in to receive messages from CoverTree for enhanced customer service interaction. Message and data rates may apply. Reply STOP to unsubscribe.</p>
+                            <p className="text-sm text-gray-900 leading-relaxed">Can you confirm you have opted in to receive messages from CoverTree for enhanced customer service interaction. Message and data rates may apply. Reply STOP to unsubscribe.</p>
                           </div>
                           <div className="text-xs text-gray-400 mb-3">Delivered</div>
                           
