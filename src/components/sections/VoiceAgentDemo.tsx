@@ -2,19 +2,21 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Check, Phone } from "lucide-react";
+
 const VoiceAgentDemo = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+
   const conversationSteps = [{
-    speaker: "Bonzah CSR",
+    speaker: "Service Representative",
     message: "As part of our enhanced customer service we offer personalized SMS messages to support high performance AI capability. We only ever send messages in the context of live or completed conversations where we have obtained your consent. Message and data rates may apply, depending on your mobile phone service plan.",
     type: "agent"
   }, {
-    speaker: "Bonzah CSR",
+    speaker: "Service Representative",
     message: "At any time you can get help by replying HELP to these texts and return to resume our voice-based conversation, or you can opt out completely by replying STOP. Mobile Terms of Service are available at http://twil.io/terms and our Privacy Statement can be found at https://twil.io/privacy.",
     type: "agent"
   }, {
-    speaker: "Bonzah CSR",
+    speaker: "Service Representative",
     message: "Please reply with 'yes' or 'no' to indicate if you would like this service.",
     type: "agent"
   }, {
@@ -22,10 +24,11 @@ const VoiceAgentDemo = () => {
     message: "Yes please",
     type: "customer"
   }, {
-    speaker: "Bonzah CSR",
+    speaker: "Service Representative",
     message: "Great! We will send you a text message to confirm your enrollment here shortly.",
     type: "agent"
   }];
+
   const startAnimation = () => {
     setIsAnimating(true);
     setCurrentStep(0);
@@ -40,6 +43,7 @@ const VoiceAgentDemo = () => {
       });
     }, 2500);
   };
+
   useEffect(() => {
     // Auto-start animation on page load
     const autoStart = setTimeout(() => {
@@ -47,7 +51,9 @@ const VoiceAgentDemo = () => {
     }, 1000);
     return () => clearTimeout(autoStart);
   }, []);
-  return <Card id="voice-agent-demo" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+
+  return (
+    <Card id="voice-agent-demo" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
       <CardHeader className="bg-gradient-to-r from-[#93C5FD] to-blue-500 text-white rounded-t-lg">
         <CardTitle className="text-2xl flex items-center justify-between">
           <span className="flex items-center gap-3">
@@ -89,6 +95,8 @@ const VoiceAgentDemo = () => {
             </div>}
         </div>
       </CardContent>
-    </Card>;
+    </Card>
+  );
 };
+
 export default VoiceAgentDemo;
