@@ -7,19 +7,21 @@ interface ComplianceOverviewProps {
 const ComplianceOverview = ({
   scrollToSection
 }: ComplianceOverviewProps) => {
-  const complianceAchievements = [{
-    field: "Message Flow",
-    description: "Our voice agent campaigns successfully implement all required message flow elements",
-    achievements: ["Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")", "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", "Organization identity prominently disclosed (\"This is Gabby with Bonzah/CoverTree\")", "Explicit opt-in language and fee disclosures integrated into agent scripts", "Privacy policy links automatically included in confirmation messages", "Complete terms and conditions coverage in our agent training protocols"]
-  }, {
-    field: "Campaign Description",
-    description: "Our campaign objectives and user experience are clearly defined and compliant",
-    achievements: ["Clear campaign objective: Customer service follow-up and account verification via SMS", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
-  }, {
-    field: "Opt-in Message Confirmation",
-    description: "All opt-in confirmations include every required disclosure element",
-    achievements: ["Comprehensive program description in every confirmation (\"automated monthly text alerts\")", "Customer care contact information clearly provided (phone number and support hours)", "Opt-out instructions included in all messages (\"Reply STOP to opt out\")", "Message frequency clearly disclosed (\"We will send two messages per month\")", "Standard \"Message and data rates may apply\" disclosure in every confirmation"]
-  }];
+  const complianceAchievements = [
+    {
+      field: "Message Flow",
+      description: "Our voice agent campaigns successfully implement all required message flow elements",
+      achievements: ["Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")", "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", "Organization identity prominently disclosed (\"This is Gabby with Bonzah/CoverTree\")", "Explicit opt-in language and fee disclosures integrated into agent scripts", "Privacy policy links automatically included in confirmation messages", "Complete terms and conditions coverage in our agent training protocols"]
+    }, {
+      field: "Campaign Description",
+      description: "Our campaign objectives and user experience are clearly defined and compliant",
+      achievements: ["Clear campaign objective: Customer service follow-up and account verification via SMS", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
+    }, {
+      field: "Opt-in Message Confirmation",
+      description: "All opt-in confirmations include every required disclosure element",
+      achievements: ["Comprehensive program description in every confirmation (\"automated monthly text alerts\")", "Customer care contact information clearly provided (phone number and support hours)", "Opt-out instructions included in all messages (\"Reply STOP to opt out\")", "Message frequency clearly disclosed (\"We will send two messages per month\")", "Standard \"Message and data rates may apply\" disclosure in every confirmation"]
+    }
+  ];
   return <div className="mb-12">
       {/* Card container with accordion */}
       <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
@@ -45,7 +47,7 @@ const ComplianceOverview = ({
                   <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
                   <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
                 </div>
-                <div onClick={() => scrollToSection('voice-agent-demo')} className="text-center p-6 rounded-lg border border-blue-200 cursor-pointer transition-colors bg-indigo-50">
+                <div onClick={() => scrollToSection('voice-agent-demo')} className="text-center p-6 rounded-lg border border-blue-100 cursor-pointer transition-colors bg-blue-25">
                   <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
                   <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
                   <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
