@@ -11,7 +11,7 @@ const ComplianceOverview = ({
     {
       field: "Message Flow",
       description: "Our voice agent campaigns successfully implement all required message flow elements",
-      achievements: ["Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")", "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", "Organization identity prominently disclosed (\"This is Gabby with Bonzah/CoverTree\")", "Explicit opt-in language and fee disclosures integrated into agent scripts", "Privacy policy links automatically included in confirmation messages", "Complete terms and conditions coverage in our agent training protocols"]
+      achievements: ["Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")", "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", "Organization identity prominently disclosed (\"This is Gabby with Bonzah/[Company Name]\")", "Explicit opt-in language and fee disclosures integrated into agent scripts", "Privacy policy links automatically included in confirmation messages", "Complete terms and conditions coverage in our agent training protocols"]
     }, {
       field: "Campaign Description",
       description: "Our campaign objectives and user experience are clearly defined and compliant",
