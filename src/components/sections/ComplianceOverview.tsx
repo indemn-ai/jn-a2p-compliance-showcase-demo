@@ -19,7 +19,7 @@ const ComplianceOverview = ({
     }, {
       field: "Opt-in Message Confirmation",
       description: "All opt-in confirmations include every required disclosure element",
-      achievements: ["Comprehensive program description in every confirmation (\"automated monthly text alerts\")", "Customer care contact information clearly provided (phone number and support hours)", "Opt-out instructions included in all messages (\"Reply STOP to opt out\")", "Message frequency clearly disclosed (\"We will send two messages per month\")", "Standard \"Message and data rates may apply\" disclosure in every confirmation"]
+      achievements: ["Comprehensive program description in every confirmation (\"for enhanced customer service interaction\")", "Customer care contact information visible online (Voice AI phone number with 24-7 availability)", "Opt-out instructions included in all messages (\"Reply STOP to opt out\")", "Messaging context clearly disclosed (only ever \"in the context of live or recently completed conversations where we have obtained your consent\")", "Standard \"Message and data rates may apply\" disclosure in every confirmation"]
     }
   ];
   return <div className="mb-12">
