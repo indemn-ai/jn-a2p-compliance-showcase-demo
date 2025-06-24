@@ -84,7 +84,7 @@ const VoiceAgentDemo = () => {
         <div className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-lg p-6 min-h-[400px] border border-slate-200 shadow-inner">
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-            <div className="text-slate-700 font-medium">📞 Call in Progress - Bonzah Customer Service</div>
+            <div className="text-slate-700 font-medium">📞 Simulated Demo - Bonzah Customer Service</div>
             <div className="ml-auto text-sm text-slate-500">Live</div>
           </div>
           <div className="space-y-4">
