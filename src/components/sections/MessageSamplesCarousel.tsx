@@ -43,10 +43,18 @@ const MessageSamplesCarousel = () => {
         </CardTitle>
       </CardHeader>
       <CardContent className="p-8">
-        <Carousel className="w-full max-w-5xl mx-auto">
-          <CarouselContent>
+        <Carousel 
+          className="w-full max-w-5xl mx-auto"
+          opts={{
+            align: "start",
+            loop: false,
+            skipSnaps: false,
+            dragFree: false,
+          }}
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
             {messageSamples.map((sample) => (
-              <CarouselItem key={sample.id} className="md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={sample.id} className="pl-2 md:pl-4 basis-full md:basis-1/2 lg:basis-1/3">
                 <div className="p-4">
                   <div className="mb-4 text-center">
                     <Badge variant="outline" className="mb-2">
