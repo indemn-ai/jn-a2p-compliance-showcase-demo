@@ -335,28 +335,31 @@ const Index = () => {
           </CardContent>
         </Card>
 
-        {/* Screenshot Gallery Placeholder */}
+        {/* Screenshot Gallery */}
         <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-t-lg">
             <CardTitle className="text-2xl">Webform Consent Examples</CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50">
-                <div className="text-gray-500 mb-2">📷 Screenshot Placeholder</div>
-                <h4 className="font-semibold">Contact Form Opt-in</h4>
-                <p className="text-sm text-gray-600">Example of SMS consent checkbox in client contact forms</p>
-              </div>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50">
-                <div className="text-gray-500 mb-2">📷 Screenshot Placeholder</div>
-                <h4 className="font-semibold">Service Registration</h4>
-                <p className="text-sm text-gray-600">SMS opt-in during service registration process</p>
+            <div className="flex justify-center">
+              <div className="max-w-md w-full">
+                <img 
+                  src="/lovable-uploads/a6bbbd37-b0ee-40cd-be9c-e731441dc662.png" 
+                  alt="Contact form with SMS consent opt-in checkbox and required disclosures"
+                  className="w-full h-auto rounded-lg shadow-lg border border-gray-200"
+                />
+                <div className="mt-4 text-center">
+                  <h4 className="font-semibold text-lg">Contact Form with SMS Consent</h4>
+                  <p className="text-sm text-gray-600 mt-2">
+                    Example of proper SMS opt-in implementation with required disclosures and consent checkboxes
+                  </p>
+                </div>
               </div>
             </div>
             <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <p className="text-sm text-blue-800">
-                <strong>Note:</strong> Actual screenshots of client webforms showing consent mechanisms 
-                will be hosted on publicly accessible URLs as required for A2P 10DLC campaign verification.
+                <strong>Note:</strong> This webform demonstrates proper A2P 10DLC compliance with clear consent language, 
+                opt-out instructions, and required disclosures about message frequency and data rates.
               </p>
             </div>
           </CardContent>
