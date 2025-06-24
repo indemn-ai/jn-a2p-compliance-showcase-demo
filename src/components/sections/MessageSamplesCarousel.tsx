@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -73,16 +74,23 @@ const MessageSamplesCarousel = () => {
                         {/* Message Header */}
                         <div className="flex items-center gap-3 mb-4 pb-2 border-b border-gray-200">
                           <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                            <span className="text-white text-sm font-bold">B</span>
+                            <span className="text-white text-sm font-bold">C</span>
                           </div>
                           <div>
-                            <div className="font-semibold text-sm">Bonzah</div>
+                            <div className="font-semibold text-sm">CoverTree</div>
                             <div className="text-xs text-gray-500">+1 (555) 123-4567</div>
                           </div>
                         </div>
                         
                         {/* Message Content */}
-                        <div className="flex-1 flex flex-col justify-center">
+                        <div className="flex-1 flex flex-col justify-start">
+                          {/* Opt-in Confirmation Message */}
+                          <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3 mb-2 max-w-[85%]">
+                            <p className="text-xs text-gray-900 leading-relaxed">You have opted in to receive messages from CoverTree for enhanced customer service interaction. Message and data rates may apply. Reply STOP to unsubscribe.</p>
+                          </div>
+                          <div className="text-xs text-gray-400 mb-3">Delivered</div>
+                          
+                          {/* Main Sample Message */}
                           <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3 mb-2 max-w-[85%]">
                             <p className="text-sm text-gray-900 leading-relaxed">{sample.message}</p>
                           </div>
