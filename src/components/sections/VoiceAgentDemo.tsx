@@ -67,7 +67,7 @@ const VoiceAgentDemo = () => {
         <CardTitle className="text-2xl flex items-center justify-between">
           <span className="flex items-center gap-3">
             <Phone className="h-6 w-6" />
-            Live Voice Agent Conversation Demo
+            Voice Agent Consent Protocol
           </span>
           <Button 
             onClick={startAnimation}
