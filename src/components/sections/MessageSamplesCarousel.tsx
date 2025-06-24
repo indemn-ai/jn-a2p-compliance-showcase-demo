@@ -86,7 +86,7 @@ const MessageSamplesCarousel = () => {
                         <div className="flex-1 flex flex-col justify-start">
                           {/* Opt-in Confirmation Message */}
                           <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3 mb-2 max-w-[85%]">
-                            <p className="text-xs text-gray-900 leading-relaxed">You have opted in to receive messages from CoverTree for enhanced customer service interaction. Message and data rates may apply. Reply STOP to unsubscribe.</p>
+                            <p className="text-sm text-gray-900 leading-relaxed">You have opted in to receive messages from CoverTree for enhanced customer service interaction. Message and data rates may apply. Reply STOP to unsubscribe.</p>
                           </div>
                           <div className="text-xs text-gray-400 mb-3">Delivered</div>
                           
