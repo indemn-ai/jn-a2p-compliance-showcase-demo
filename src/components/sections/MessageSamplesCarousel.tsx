@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -62,7 +61,7 @@ const MessageSamplesCarousel = () => {
                     </Badge>
                     <h4 className="font-semibold text-sm">{sample.title}</h4>
                   </div>
-                  <AspectRatio ratio={9/14.089} className="bg-gradient-to-b from-gray-900 to-black rounded-[3rem] p-1 shadow-2xl">
+                  <AspectRatio ratio={9/19.5} className="bg-gradient-to-b from-gray-900 to-black rounded-[3rem] p-1 shadow-2xl">
                     <div className="w-full h-full bg-black rounded-[2.5rem] relative overflow-hidden">
                       {/* iPhone Screen Bezel */}
                       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
