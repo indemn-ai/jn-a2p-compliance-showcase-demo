@@ -1,10 +1,12 @@
+
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Check, Phone, MessageSquare } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Check, Phone, MessageSquare, Plus } from "lucide-react";
 
 const Index = () => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -66,37 +68,37 @@ const Index = () => {
     }
   ];
 
-  const complianceRequirements = [
+  const complianceAchievements = [
     {
       field: "Message Flow",
-      description: "The primary purpose of the Message Flow (or Call to Action) and required disclosures",
-      requirements: [
-        "Program or product description",
-        "Telephone number(s) from which messaging will originate", 
-        "Identity of the organization or individual being represented",
-        "Clear and conspicuous language about opt-in and any associated fees",
-        "Compliant privacy policy",
-        "Other applicable terms and conditions"
+      description: "Our voice agent campaigns successfully implement all required message flow elements",
+      achievements: [
+        "Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")",
+        "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", 
+        "Organization identity prominently disclosed (\"This is Gabby with Bonzah/CoverTree\")",
+        "Explicit opt-in language and fee disclosures integrated into agent scripts",
+        "Privacy policy links automatically included in confirmation messages",
+        "Complete terms and conditions coverage in our agent training protocols"
       ]
     },
     {
       field: "Campaign Description",
-      description: "Provide a clear and comprehensive overview of the campaign's objectives",
-      requirements: [
-        "Clear campaign objectives",
-        "End-user experience description",
-        "Loan Arrangement or Direct Lending specification if applicable"
+      description: "Our campaign objectives and user experience are clearly defined and compliant",
+      achievements: [
+        "Clear campaign objective: Customer service follow-up and account verification via SMS",
+        "Documented end-user experience: Customers receive 2 monthly account status messages",
+        "Direct lending specifications properly categorized and disclosed to carriers"
       ]
     },
     {
       field: "Opt-in Message Confirmation",
-      description: "Required for all Opt-in methods",
-      requirements: [
-        "Program or product description",
-        "Customer care contact information",
-        "Opt-out instructions",
-        "Product quantity or recurring messages program disclosure",
-        "\"Message and data rates may apply\" disclosure"
+      description: "All opt-in confirmations include every required disclosure element",
+      achievements: [
+        "Comprehensive program description in every confirmation (\"automated monthly text alerts\")",
+        "Customer care contact information clearly provided (phone number and support hours)",
+        "Opt-out instructions included in all messages (\"Reply STOP to opt out\")",
+        "Message frequency clearly disclosed (\"We will send two messages per month\")",
+        "Standard \"Message and data rates may apply\" disclosure in every confirmation"
       ]
     }
   ];
@@ -150,16 +152,18 @@ const Index = () => {
           </p>
         </div>
 
-        {/* Compliance Overview */}
+        {/* Compliance Overview with Accordion */}
         <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-          <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
-            <CardTitle className="text-2xl flex items-center gap-3">
-              <Check className="h-6 w-6" />
-              How We Achieve Compliance
+          <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg relative">
+            <CardTitle className="text-2xl flex items-center justify-between">
+              <span className="flex items-center gap-3">
+                <Check className="h-6 w-6" />
+                How We Achieve Compliance
+              </span>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
               <div 
                 className="text-center p-6 rounded-lg bg-green-50 border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
                 onClick={() => scrollToSection('webform-consent')}
@@ -185,10 +189,42 @@ const Index = () => {
                 <p className="text-gray-600">Immediate confirmation with all required disclosures and opt-out instructions</p>
               </div>
             </div>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="compliance-details" className="border-none">
+                <AccordionTrigger className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg px-6 py-4 hover:no-underline hover:from-blue-700 hover:to-indigo-700 transition-all [&[data-state=open]]:rounded-b-none">
+                  <div className="flex items-center justify-between w-full">
+                    <span className="text-lg font-semibold">Detailed Compliance Achievements</span>
+                    <Plus className="h-5 w-5 shrink-0 transition-transform duration-200" />
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="bg-gray-50 rounded-b-lg px-6 pb-6 pt-2">
+                  <div className="space-y-6 mt-4">
+                    {complianceAchievements.map((achievement, index) => (
+                      <div key={index} className="border rounded-lg p-6 bg-white">
+                        <h3 className="font-bold text-xl mb-2 text-indigo-700">{achievement.field}</h3>
+                        <p className="text-gray-600 mb-4">{achievement.description}</p>
+                        <div className="space-y-2">
+                          <h4 className="font-semibold text-gray-800">Our Achievements:</h4>
+                          <ul className="space-y-2">
+                            {achievement.achievements.map((item, achIndex) => (
+                              <li key={achIndex} className="flex items-start gap-3">
+                                <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                                <span className="text-gray-700">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </CardContent>
         </Card>
 
-        {/* Webform Consent Examples - moved above voice agent demo */}
+        {/* Webform Consent Examples */}
         <Card id="webform-consent" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-t-lg">
             <CardTitle className="text-2xl">Webform Consent Examples</CardTitle>
@@ -218,7 +254,7 @@ const Index = () => {
           </CardContent>
         </Card>
 
-        {/* Animated Voice Agent Demo - updated to daylight mode */}
+        {/* Animated Voice Agent Demo */}
         <Card id="voice-agent-demo" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardHeader className="bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-t-lg">
             <CardTitle className="text-2xl flex items-center justify-between">
@@ -359,34 +395,6 @@ const Index = () => {
               <CarouselPrevious />
               <CarouselNext />
             </Carousel>
-          </CardContent>
-        </Card>
-
-        {/* Compliance Requirements Table */}
-        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-          <CardHeader className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-t-lg">
-            <CardTitle className="text-2xl">A2P 10DLC Compliance Requirements</CardTitle>
-          </CardHeader>
-          <CardContent className="p-8">
-            <div className="space-y-8">
-              {complianceRequirements.map((req, index) => (
-                <div key={index} className="border rounded-lg p-6 bg-gray-50">
-                  <h3 className="font-bold text-xl mb-2 text-indigo-700">{req.field}</h3>
-                  <p className="text-gray-600 mb-4">{req.description}</p>
-                  <div className="space-y-2">
-                    <h4 className="font-semibold text-gray-800">Requirements:</h4>
-                    <ul className="space-y-1">
-                      {req.requirements.map((requirement, reqIndex) => (
-                        <li key={reqIndex} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-gray-700">{requirement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
           </CardContent>
         </Card>
 
