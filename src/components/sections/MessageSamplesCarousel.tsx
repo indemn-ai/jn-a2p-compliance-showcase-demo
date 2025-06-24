@@ -39,7 +39,7 @@ const MessageSamplesCarousel = () => {
       <CardHeader className="bg-gradient-to-r from-[#93C5FD] to-blue-500 text-white rounded-t-lg">
         <CardTitle className="text-2xl flex items-center gap-3">
           <MessageSquare className="h-6 w-6" />
-          Customer Message Samples - iPhone Display
+          SMS Message Samples
         </CardTitle>
       </CardHeader>
       <CardContent className="p-8">
