@@ -117,6 +117,13 @@ const Index = () => {
     }, 2500);
   };
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   useEffect(() => {
     // Auto-start animation on page load
     const autoStart = setTimeout(() => {
@@ -153,17 +160,26 @@ const Index = () => {
           </CardHeader>
           <CardContent className="p-8">
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="text-center p-6 rounded-lg bg-blue-50 border border-blue-200">
-                <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
-                <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
-              </div>
-              <div className="text-center p-6 rounded-lg bg-green-50 border border-green-200">
+              <div 
+                className="text-center p-6 rounded-lg bg-green-50 border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
+                onClick={() => scrollToSection('webform-consent')}
+              >
                 <MessageSquare className="h-12 w-12 text-green-600 mx-auto mb-4" />
                 <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
                 <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
               </div>
-              <div className="text-center p-6 rounded-lg bg-purple-50 border border-purple-200">
+              <div 
+                className="text-center p-6 rounded-lg bg-blue-50 border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors"
+                onClick={() => scrollToSection('voice-agent-demo')}
+              >
+                <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
+                <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
+              </div>
+              <div 
+                className="text-center p-6 rounded-lg bg-purple-50 border border-purple-200 cursor-pointer hover:bg-purple-100 transition-colors"
+                onClick={() => scrollToSection('message-samples')}
+              >
                 <Check className="h-12 w-12 text-purple-600 mx-auto mb-4" />
                 <h3 className="font-semibold text-lg mb-2">Confirmation Messages</h3>
                 <p className="text-gray-600">Immediate confirmation with all required disclosures and opt-out instructions</p>
@@ -172,8 +188,38 @@ const Index = () => {
           </CardContent>
         </Card>
 
-        {/* Animated Voice Agent Demo */}
-        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+        {/* Webform Consent Examples - moved above voice agent demo */}
+        <Card id="webform-consent" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+          <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-t-lg">
+            <CardTitle className="text-2xl">Webform Consent Examples</CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="flex justify-center">
+              <div className="max-w-md w-full">
+                <img 
+                  src="/lovable-uploads/a6bbbd37-b0ee-40cd-be9c-e731441dc662.png" 
+                  alt="Contact form with SMS consent opt-in checkbox and required disclosures"
+                  className="w-full h-auto rounded-lg shadow-lg border border-gray-200"
+                />
+                <div className="mt-4 text-center">
+                  <h4 className="font-semibold text-lg">Contact Form with SMS Consent</h4>
+                  <p className="text-sm text-gray-600 mt-2">
+                    Example of proper SMS opt-in implementation with required disclosures and consent checkboxes
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-sm text-blue-800">
+                <strong>Note:</strong> This webform demonstrates proper A2P 10DLC compliance with clear consent language, 
+                opt-out instructions, and required disclosures about message frequency and data rates.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Animated Voice Agent Demo - updated to daylight mode */}
+        <Card id="voice-agent-demo" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardHeader className="bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-t-lg">
             <CardTitle className="text-2xl flex items-center justify-between">
               <span className="flex items-center gap-3">
@@ -192,8 +238,12 @@ const Index = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="bg-gray-900 rounded-lg p-6 min-h-[400px] font-mono text-sm">
-              <div className="text-green-400 mb-4">📞 Call in Progress - Bonzah Customer Service</div>
+            <div className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-lg p-6 min-h-[400px] border border-slate-200 shadow-inner">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                <div className="text-slate-700 font-medium">📞 Call in Progress - Bonzah Customer Service</div>
+                <div className="ml-auto text-sm text-slate-500">Live</div>
+              </div>
               <div className="space-y-4">
                 {conversationSteps.map((step, index) => (
                   <div 
@@ -202,25 +252,30 @@ const Index = () => {
                       index <= currentStep ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'
                     }`}
                   >
-                    <div className={`p-3 rounded-lg ${
+                    <div className={`p-4 rounded-xl shadow-sm border ${
                       step.type === 'agent' 
-                        ? 'bg-blue-900/50 border-l-4 border-blue-400' 
-                        : 'bg-green-900/50 border-l-4 border-green-400'
+                        ? 'bg-white border-blue-200 ml-0 mr-8' 
+                        : 'bg-blue-500 text-white border-blue-500 ml-8 mr-0'
                     }`}>
-                      <div className={`font-semibold mb-1 ${
-                        step.type === 'agent' ? 'text-blue-300' : 'text-green-300'
+                      <div className={`font-semibold mb-2 text-sm ${
+                        step.type === 'agent' ? 'text-blue-700' : 'text-blue-100'
                       }`}>
-                        {step.speaker}:
+                        {step.speaker}
                       </div>
-                      <div className="text-gray-300">{step.message}</div>
+                      <div className={step.type === 'agent' ? 'text-slate-700' : 'text-white'}>
+                        {step.message}
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
               {currentStep >= conversationSteps.length - 1 && (
-                <div className="mt-6 p-3 bg-yellow-900/50 border-l-4 border-yellow-400 rounded-lg animate-fade-in">
-                  <div className="text-yellow-300 font-semibold">✅ Compliance Achieved!</div>
-                  <div className="text-gray-300 text-xs mt-1">
+                <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl animate-fade-in">
+                  <div className="text-green-700 font-semibold flex items-center gap-2">
+                    <Check className="h-5 w-5" />
+                    Compliance Achieved!
+                  </div>
+                  <div className="text-green-600 text-sm mt-1">
                     Customer has provided explicit verbal consent for SMS communications with all required disclosures.
                   </div>
                 </div>
@@ -230,7 +285,7 @@ const Index = () => {
         </Card>
 
         {/* iPhone Message Samples Gallery */}
-        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+        <Card id="message-samples" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
           <CardHeader className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-t-lg">
             <CardTitle className="text-2xl flex items-center gap-3">
               <MessageSquare className="h-6 w-6" />
@@ -331,36 +386,6 @@ const Index = () => {
                   </div>
                 </div>
               ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Screenshot Gallery */}
-        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-          <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-t-lg">
-            <CardTitle className="text-2xl">Webform Consent Examples</CardTitle>
-          </CardHeader>
-          <CardContent className="p-8">
-            <div className="flex justify-center">
-              <div className="max-w-md w-full">
-                <img 
-                  src="/lovable-uploads/a6bbbd37-b0ee-40cd-be9c-e731441dc662.png" 
-                  alt="Contact form with SMS consent opt-in checkbox and required disclosures"
-                  className="w-full h-auto rounded-lg shadow-lg border border-gray-200"
-                />
-                <div className="mt-4 text-center">
-                  <h4 className="font-semibold text-lg">Contact Form with SMS Consent</h4>
-                  <p className="text-sm text-gray-600 mt-2">
-                    Example of proper SMS opt-in implementation with required disclosures and consent checkboxes
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-              <p className="text-sm text-blue-800">
-                <strong>Note:</strong> This webform demonstrates proper A2P 10DLC compliance with clear consent language, 
-                opt-out instructions, and required disclosures about message frequency and data rates.
-              </p>
             </div>
           </CardContent>
         </Card>
