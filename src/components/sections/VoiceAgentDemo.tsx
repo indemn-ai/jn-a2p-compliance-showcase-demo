@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +10,7 @@ const VoiceAgentDemo = () => {
   const conversationSteps = [
     {
       speaker: "Bonzah CSR",
-      message: "As part of our service we can send you automated monthly text alerts regarding Twilio account payment activity. We will send two messages per month. Message and data rates may apply, depending on your mobile phone service plan.",
+      message: "As part of our enhanced customer service we offer personalized SMS messages to support high performance AI capability. We only ever send messages in the context of live or completed conversations where we have obtained your consent. Message and data rates may apply, depending on your mobile phone service plan.",
       type: "agent"
     },
     {
