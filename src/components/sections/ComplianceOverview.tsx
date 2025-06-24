@@ -62,7 +62,7 @@ const ComplianceOverview = ({ scrollToSection }: ComplianceOverviewProps) => {
             </CardHeader>
 
             {/* Static compliance methods grid - always visible within the card */}
-            <div className="p-8 pb-0">
+            <div className="p-8">
               <div className="grid md:grid-cols-3 gap-6">
                 <div 
                   className="text-center p-6 rounded-lg bg-green-50 border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
