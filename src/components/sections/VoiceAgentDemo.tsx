@@ -15,7 +15,7 @@ const VoiceAgentDemo = () => {
     },
     {
       speaker: "Bonzah CSR", 
-      message: "At any time you can get more help by replying HELP to these texts, or you can opt out completely by replying STOP. Mobile Terms of Service are available at http://twil.io/terms and our Privacy Statement can be found at https://twil.io/privacy.",
+      message: "At any time you can get help by replying HELP to these texts and return to resume our voice-based conversation, or you can opt out completely by replying STOP. Mobile Terms of Service are available at http://twil.io/terms and our Privacy Statement can be found at https://twil.io/privacy.",
       type: "agent"
     },
     {
