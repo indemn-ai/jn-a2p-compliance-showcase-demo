@@ -65,10 +65,10 @@ const ComplianceOverview = ({ scrollToSection }: ComplianceOverviewProps) => {
             <div className="p-8">
               <div className="grid md:grid-cols-3 gap-6">
                 <div 
-                  className="text-center p-6 rounded-lg bg-green-50 border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
+                  className="text-center p-6 rounded-lg bg-gray-50 border border-gray-300 cursor-pointer hover:bg-gray-100 transition-colors"
                   onClick={() => scrollToSection('webform-consent')}
                 >
-                  <MessageSquare className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                  <MessageSquare className="h-12 w-12 text-gray-600 mx-auto mb-4" />
                   <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
                   <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
                 </div>
