@@ -48,6 +48,12 @@ const MessageSamplesCarousel = () => {
             {messageSamples.map((sample) => (
               <CarouselItem key={sample.id} className="md:basis-1/2 lg:basis-1/3">
                 <div className="p-4">
+                  <div className="mb-4 text-center">
+                    <Badge variant="outline" className="mb-2">
+                      Sample #{sample.id}
+                    </Badge>
+                    <h4 className="font-semibold text-sm">{sample.title}</h4>
+                  </div>
                   <AspectRatio ratio={9/19.5} className="bg-gradient-to-b from-gray-900 to-black rounded-[3rem] p-1 shadow-2xl">
                     <div className="w-full h-full bg-black rounded-[2.5rem] relative overflow-hidden">
                       {/* iPhone Screen Bezel */}
@@ -96,12 +102,6 @@ const MessageSamplesCarousel = () => {
                       </div>
                     </div>
                   </AspectRatio>
-                  <div className="mt-4 text-center">
-                    <Badge variant="outline" className="mb-2">
-                      Sample #{sample.id}
-                    </Badge>
-                    <h4 className="font-semibold text-sm">{sample.title}</h4>
-                  </div>
                 </div>
               </CarouselItem>
             ))}
