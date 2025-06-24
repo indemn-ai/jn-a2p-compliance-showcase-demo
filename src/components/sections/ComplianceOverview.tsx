@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Check, Phone, MessageSquare, Plus } from "lucide-react";
@@ -16,7 +15,7 @@ const ComplianceOverview = ({
     }, {
       field: "Campaign Description",
       description: "Our campaign objectives and user experience are clearly defined and compliant",
-      achievements: ["Clear campaign objective: enhance customer service by deploying a conversation across multiple channels for the customer", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
+      achievements: ["Clear campaign objective: Customer service follow-up and account verification via SMS", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
     }, {
       field: "Opt-in Message Confirmation",
       description: "All opt-in confirmations include every required disclosure element",
