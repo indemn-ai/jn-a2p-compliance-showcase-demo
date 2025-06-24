@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -10,17 +9,17 @@ const MessageSamplesCarousel = () => {
     {
       id: 1,
       title: "Name Confirmation",
-      message: "Hi this is Gabby, with [Company Name], checking in: Can you confirm I got your details right? \"{First Name} {Last Name}\" Reply with a correction to your full name or indicate \"yes\"."
+      message: "Hi this is [Agent Name], with [Company Name], checking in: Can you confirm I got your details right? \"{First Name} {Last Name}\" Reply with a correction to your full name or indicate \"yes\"."
     },
     {
       id: 2,
       title: "Email Verification", 
-      message: "This is Gabby, Can you confirm I took your email address down correctly? Sometimes long sequences get garbled, I'm sorry if I made any error: \"{email@address.com}\" Reply with a correction to your email or indicate \"yes\"."
+      message: "This is [Agent Name], Can you confirm I took your email address down correctly? Sometimes long sequences get garbled, I'm sorry if I made any error: \"{email@address.com}\" Reply with a correction to your email or indicate \"yes\"."
     },
     {
       id: 3,
       title: "Policy Details Confirmation",
-      message: "Hi this is Gabby, with [Company Name], confirming your policy details you provided over the phone. Is everything here correct? \"{Policy Number}\" Reply with a correction using the identical format, or indicate \"yes\" and we'll continue the process of reviewing your details."
+      message: "Hi this is [Agent Name], with [Company Name], confirming your policy details you provided over the phone. Is everything here correct? \"{Policy Number}\" Reply with a correction using the identical format, or indicate \"yes\" and we'll continue the process of reviewing your details."
     },
     {
       id: 4,
