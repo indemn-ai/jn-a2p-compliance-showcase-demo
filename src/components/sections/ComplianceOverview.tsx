@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Check, Phone, MessageSquare, Plus } from "lucide-react";
@@ -11,11 +12,11 @@ const ComplianceOverview = ({
     {
       field: "Message Flow",
       description: "Our voice agent campaigns successfully implement all required message flow elements",
-      achievements: ["Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")", "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", "Organization identity prominently disclosed (\"This is Gabby with Bonzah/[Company Name]\")", "Explicit opt-in language and fee disclosures integrated into agent scripts", "Privacy policy links automatically included in confirmation messages", "Complete terms and conditions coverage in our agent training protocols"]
+      achievements: ["Clear program description provided during voice calls (\"automated monthly text alerts regarding Twilio account payment activity\")", "Bonzah telephone number clearly identified to customers (+1 555-123-4567)", "Organization identity prominently disclosed (\"This is [Agent Name] with Bonzah/[Company Name]\")", "Explicit opt-in language and fee disclosures integrated into agent scripts", "Privacy policy links automatically included in confirmation messages", "Complete terms and conditions coverage in our agent training protocols"]
     }, {
       field: "Campaign Description",
       description: "Our campaign objectives and user experience are clearly defined and compliant",
-      achievements: ["Clear campaign objective: Customer service follow-up and account verification via SMS", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
+      achievements: ["Clear campaign objective: enhance customer service by deploying a conversation across multiple channels for the customer", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
     }, {
       field: "Opt-in Message Confirmation",
       description: "All opt-in confirmations include every required disclosure element",
