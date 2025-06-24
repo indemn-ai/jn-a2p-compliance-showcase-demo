@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const WebformConsent = () => {
   return (
     <Card id="webform-consent" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-      <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-t-lg">
+      <CardHeader className="bg-gradient-to-r from-[#93C5FD] to-blue-500 text-white rounded-t-lg">
         <CardTitle className="text-2xl">Webform Consent Examples</CardTitle>
       </CardHeader>
       <CardContent className="p-8">
