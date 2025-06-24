@@ -15,7 +15,7 @@ const ComplianceOverview = ({
     }, {
       field: "Campaign Description",
       description: "Our campaign objectives and user experience are clearly defined and compliant",
-      achievements: ["Clear campaign objective: Customer service follow-up and account verification via SMS", "Documented end-user experience: Customers receive 2 monthly account status messages", "Direct lending specifications properly categorized and disclosed to carriers"]
+      achievements: ["Clear campaign objective: Customer service enhancement, account verification and interaction followup via SMS", "Documented end-user experience: Customers receive messages only in the context of live or recently completed conversations where consent was obtained"]
     }, {
       field: "Opt-in Message Confirmation",
       description: "All opt-in confirmations include every required disclosure element",
