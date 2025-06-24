@@ -1,11 +1,325 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Check, Phone, MessageSquare } from "lucide-react";
 
 const Index = () => {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const conversationSteps = [
+    {
+      speaker: "Bonzah CSR",
+      message: "As part of our service we can send you automated monthly text alerts regarding Twilio account payment activity. We will send two messages per month. Message and data rates may apply, depending on your mobile phone service plan.",
+      type: "agent"
+    },
+    {
+      speaker: "Bonzah CSR", 
+      message: "At any time you can get more help by replying HELP to these texts, or you can opt out completely by replying STOP. Mobile Terms of Service are available at http://twil.io/terms and our Privacy Statement can be found at https://twil.io/privacy.",
+      type: "agent"
+    },
+    {
+      speaker: "Bonzah CSR",
+      message: "Please reply with 'yes' or 'no' to indicate if you would like this service.",
+      type: "agent"
+    },
+    {
+      speaker: "Customer",
+      message: "Yes please",
+      type: "customer"
+    },
+    {
+      speaker: "Bonzah CSR",
+      message: "Great! We will send you a text message to confirm your enrollment here shortly.",
+      type: "agent"
+    }
+  ];
+
+  const messageSamples = [
+    {
+      id: 1,
+      title: "Name Confirmation",
+      message: "Hi this is Gabby, with CoverTree, checking in: Can you confirm I got your details right? \"{First Name} {Last Name}\" Reply with a correction to your full name or indicate \"yes\"."
+    },
+    {
+      id: 2,
+      title: "Email Verification",
+      message: "Can you also confirm I took email address down correctly? Sometimes long sequences get garbled, I'm sorry if I made any error: \"{email@address.com}\" Reply with a correction to your email or indicate \"yes\"."
+    },
+    {
+      id: 3,
+      title: "Policy Details Confirmation",
+      message: "Hi this is Gabby, with Cover Tree, confirming your policy details you provided over the phone. Is everything here correct? \"{Policy Number}\" Reply with a correction using the identical format, or indicate \"yes\" and we'll continue the process of reviewing your details."
+    },
+    {
+      id: 4,
+      title: "Record Update Request",
+      message: "Sorry that there's been some mistake in your records, let us remedy that! Please indicate the information you're looking to update like this example: the word \"Birthdate\" and then then the new information you want to replace the old with, in acceptable format (dd/mm/yyyy)."
+    },
+    {
+      id: 5,
+      title: "Identity Verification",
+      message: "You have been emailed a one-time code, please verify so we can ensure your identity and sensitive information are protected."
+    }
+  ];
+
+  const complianceRequirements = [
+    {
+      field: "Message Flow",
+      description: "The primary purpose of the Message Flow (or Call to Action) and required disclosures",
+      requirements: [
+        "Program or product description",
+        "Telephone number(s) from which messaging will originate", 
+        "Identity of the organization or individual being represented",
+        "Clear and conspicuous language about opt-in and any associated fees",
+        "Compliant privacy policy",
+        "Other applicable terms and conditions"
+      ]
+    },
+    {
+      field: "Campaign Description",
+      description: "Provide a clear and comprehensive overview of the campaign's objectives",
+      requirements: [
+        "Clear campaign objectives",
+        "End-user experience description",
+        "Loan Arrangement or Direct Lending specification if applicable"
+      ]
+    },
+    {
+      field: "Opt-in Message Confirmation",
+      description: "Required for all Opt-in methods",
+      requirements: [
+        "Program or product description",
+        "Customer care contact information",
+        "Opt-out instructions",
+        "Product quantity or recurring messages program disclosure",
+        "\"Message and data rates may apply\" disclosure"
+      ]
+    }
+  ];
+
+  const startAnimation = () => {
+    setIsAnimating(true);
+    setCurrentStep(0);
+    
+    const timer = setInterval(() => {
+      setCurrentStep((prev) => {
+        if (prev >= conversationSteps.length - 1) {
+          clearInterval(timer);
+          setTimeout(() => setIsAnimating(false), 2000);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 2500);
+  };
+
+  useEffect(() => {
+    // Auto-start animation on page load
+    const autoStart = setTimeout(() => {
+      startAnimation();
+    }, 1000);
+
+    return () => clearTimeout(autoStart);
+  }, []);
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      {/* Hero Section */}
+      <div className="container mx-auto px-6 py-12">
+        <div className="text-center mb-16">
+          <Badge className="mb-4 bg-blue-100 text-blue-800 hover:bg-blue-200">
+            A2P 10DLC Compliance
+          </Badge>
+          <h1 className="text-5xl font-bold text-gray-900 mb-6 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            Voice Agent SMS Compliance Demonstration
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Comprehensive overview of how our voice agent technology achieves A2P 10DLC campaign compliance 
+            through proper opt-in processes and customer consent management.
+          </p>
+        </div>
+
+        {/* Compliance Overview */}
+        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+          <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
+            <CardTitle className="text-2xl flex items-center gap-3">
+              <Check className="h-6 w-6" />
+              How We Achieve Compliance
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="text-center p-6 rounded-lg bg-blue-50 border border-blue-200">
+                <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
+                <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
+              </div>
+              <div className="text-center p-6 rounded-lg bg-green-50 border border-green-200">
+                <MessageSquare className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
+                <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
+              </div>
+              <div className="text-center p-6 rounded-lg bg-purple-50 border border-purple-200">
+                <Check className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                <h3 className="font-semibold text-lg mb-2">Confirmation Messages</h3>
+                <p className="text-gray-600">Immediate confirmation with all required disclosures and opt-out instructions</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Animated Voice Agent Demo */}
+        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+          <CardHeader className="bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-t-lg">
+            <CardTitle className="text-2xl flex items-center justify-between">
+              <span className="flex items-center gap-3">
+                <Phone className="h-6 w-6" />
+                Live Voice Agent Conversation Demo
+              </span>
+              <Button 
+                onClick={startAnimation}
+                variant="secondary"
+                size="sm"
+                disabled={isAnimating}
+                className="bg-white/20 hover:bg-white/30 text-white border-white/30"
+              >
+                {isAnimating ? "Playing..." : "Replay Demo"}
+              </Button>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="bg-gray-900 rounded-lg p-6 min-h-[400px] font-mono text-sm">
+              <div className="text-green-400 mb-4">📞 Call in Progress - Bonzah Customer Service</div>
+              <div className="space-y-4">
+                {conversationSteps.map((step, index) => (
+                  <div 
+                    key={index}
+                    className={`transition-all duration-500 ${
+                      index <= currentStep ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'
+                    }`}
+                  >
+                    <div className={`p-3 rounded-lg ${
+                      step.type === 'agent' 
+                        ? 'bg-blue-900/50 border-l-4 border-blue-400' 
+                        : 'bg-green-900/50 border-l-4 border-green-400'
+                    }`}>
+                      <div className={`font-semibold mb-1 ${
+                        step.type === 'agent' ? 'text-blue-300' : 'text-green-300'
+                      }`}>
+                        {step.speaker}:
+                      </div>
+                      <div className="text-gray-300">{step.message}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {currentStep >= conversationSteps.length - 1 && (
+                <div className="mt-6 p-3 bg-yellow-900/50 border-l-4 border-yellow-400 rounded-lg animate-fade-in">
+                  <div className="text-yellow-300 font-semibold">✅ Compliance Achieved!</div>
+                  <div className="text-gray-300 text-xs mt-1">
+                    Customer has provided explicit verbal consent for SMS communications with all required disclosures.
+                  </div>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Message Samples Gallery */}
+        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+          <CardHeader className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-t-lg">
+            <CardTitle className="text-2xl flex items-center gap-3">
+              <MessageSquare className="h-6 w-6" />
+              Typical Customer Message Samples
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="grid gap-6">
+              {messageSamples.map((sample) => (
+                <div key={sample.id} className="border rounded-lg p-6 bg-gray-50 hover:bg-gray-100 transition-colors">
+                  <div className="flex items-start gap-4">
+                    <Badge variant="outline" className="text-sm font-medium">
+                      Sample #{sample.id}
+                    </Badge>
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-lg mb-2">{sample.title}</h4>
+                      <div className="bg-white p-4 rounded-lg border border-gray-200 font-mono text-sm">
+                        {sample.message}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Compliance Requirements Table */}
+        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+          <CardHeader className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-t-lg">
+            <CardTitle className="text-2xl">A2P 10DLC Compliance Requirements</CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="space-y-8">
+              {complianceRequirements.map((req, index) => (
+                <div key={index} className="border rounded-lg p-6 bg-gray-50">
+                  <h3 className="font-bold text-xl mb-2 text-indigo-700">{req.field}</h3>
+                  <p className="text-gray-600 mb-4">{req.description}</p>
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-gray-800">Requirements:</h4>
+                    <ul className="space-y-1">
+                      {req.requirements.map((requirement, reqIndex) => (
+                        <li key={reqIndex} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                          <span className="text-gray-700">{requirement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Screenshot Gallery Placeholder */}
+        <Card className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+          <CardHeader className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-t-lg">
+            <CardTitle className="text-2xl">Webform Consent Examples</CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50">
+                <div className="text-gray-500 mb-2">📷 Screenshot Placeholder</div>
+                <h4 className="font-semibold">Contact Form Opt-in</h4>
+                <p className="text-sm text-gray-600">Example of SMS consent checkbox in client contact forms</p>
+              </div>
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50">
+                <div className="text-gray-500 mb-2">📷 Screenshot Placeholder</div>
+                <h4 className="font-semibold">Service Registration</h4>
+                <p className="text-sm text-gray-600">SMS opt-in during service registration process</p>
+              </div>
+            </div>
+            <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-sm text-blue-800">
+                <strong>Note:</strong> Actual screenshots of client webforms showing consent mechanisms 
+                will be hosted on publicly accessible URLs as required for A2P 10DLC campaign verification.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Footer */}
+        <div className="text-center py-8 border-t border-gray-200">
+          <p className="text-gray-600">
+            This demonstration page showcases A2P 10DLC compliance measures for voice agent SMS communications.
+            <br />
+            For technical questions, please contact our compliance team.
+          </p>
+        </div>
       </div>
     </div>
   );
