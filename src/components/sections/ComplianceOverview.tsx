@@ -45,35 +45,7 @@ const ComplianceOverview = ({ scrollToSection }: ComplianceOverviewProps) => {
 
   return (
     <div className="mb-12">
-      {/* Static compliance methods grid - always visible */}
-      <div className="grid md:grid-cols-3 gap-6 mb-8">
-        <div 
-          className="text-center p-6 rounded-lg bg-green-50 border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
-          onClick={() => scrollToSection('webform-consent')}
-        >
-          <MessageSquare className="h-12 w-12 text-green-600 mx-auto mb-4" />
-          <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
-          <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
-        </div>
-        <div 
-          className="text-center p-6 rounded-lg bg-blue-50 border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors"
-          onClick={() => scrollToSection('voice-agent-demo')}
-        >
-          <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-          <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
-          <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
-        </div>
-        <div 
-          className="text-center p-6 rounded-lg bg-purple-50 border border-purple-200 cursor-pointer hover:bg-purple-100 transition-colors"
-          onClick={() => scrollToSection('message-samples')}
-        >
-          <Check className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-          <h3 className="font-semibold text-lg mb-2">Confirmation Messages</h3>
-          <p className="text-gray-600">Immediate confirmation with all required disclosures and opt-out instructions</p>
-        </div>
-      </div>
-
-      {/* Accordion section */}
+      {/* Card container with accordion */}
       <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
         <Accordion type="single" collapsible className="w-full">
           <AccordionItem value="compliance-details" className="border-none">
@@ -88,8 +60,39 @@ const ComplianceOverview = ({ scrollToSection }: ComplianceOverviewProps) => {
                 </CardTitle>
               </AccordionTrigger>
             </CardHeader>
+
+            {/* Static compliance methods grid - always visible within the card */}
+            <div className="p-8 pb-0">
+              <div className="grid md:grid-cols-3 gap-6">
+                <div 
+                  className="text-center p-6 rounded-lg bg-green-50 border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
+                  onClick={() => scrollToSection('webform-consent')}
+                >
+                  <MessageSquare className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
+                  <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
+                </div>
+                <div 
+                  className="text-center p-6 rounded-lg bg-blue-50 border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors"
+                  onClick={() => scrollToSection('voice-agent-demo')}
+                >
+                  <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
+                  <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
+                </div>
+                <div 
+                  className="text-center p-6 rounded-lg bg-purple-50 border border-purple-200 cursor-pointer hover:bg-purple-100 transition-colors"
+                  onClick={() => scrollToSection('message-samples')}
+                >
+                  <Check className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-lg mb-2">Confirmation Messages</h3>
+                  <p className="text-gray-600">Immediate confirmation with all required disclosures and opt-out instructions</p>
+                </div>
+              </div>
+            </div>
+
             <AccordionContent className="p-0">
-              <CardContent className="p-8">
+              <CardContent className="p-8 pt-0">
                 <div className="bg-gray-50 rounded-lg p-6">
                   <div className="space-y-6">
                     {complianceAchievements.map((achievement, index) => (
