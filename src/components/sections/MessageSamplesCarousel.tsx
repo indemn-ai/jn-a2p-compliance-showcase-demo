@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -35,7 +36,7 @@ const MessageSamplesCarousel = () => {
 
   return (
     <Card id="message-samples" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-      <CardHeader className="bg-gradient-to-r from-[#E9D5FF] to-purple-500 text-gray-800 rounded-t-lg">
+      <CardHeader className="bg-gradient-to-r from-[#93C5FD] to-blue-500 text-white rounded-t-lg">
         <CardTitle className="text-2xl flex items-center gap-3">
           <MessageSquare className="h-6 w-6" />
           Customer Message Samples - iPhone Display
