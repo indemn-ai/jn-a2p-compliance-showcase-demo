@@ -14,7 +14,7 @@ const HeroSection = () => {
       <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20">
         A2P 10DLC Compliance
       </Badge>
-      <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
+      <h1 className="text-5xl font-bold mb-6 text-primary">
         Voice Agent SMS Compliance Demonstration
       </h1>
       <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">

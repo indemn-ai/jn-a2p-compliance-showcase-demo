@@ -1,6 +1,7 @@
 
 import HeroSection from "@/components/sections/HeroSection";
 import ComplianceOverview from "@/components/sections/ComplianceOverview";
+import FeaturesNavigation from "@/components/sections/FeaturesNavigation";
 import WebformConsent from "@/components/sections/WebformConsent";
 import VoiceAgentDemo from "@/components/sections/VoiceAgentDemo";
 import MessageSamplesCarousel from "@/components/sections/MessageSamplesCarousel";
@@ -19,6 +20,7 @@ const Index = () => {
       <div className="container mx-auto px-6 py-12">
         <HeroSection />
         <ComplianceOverview scrollToSection={scrollToSection} />
+        <FeaturesNavigation scrollToSection={scrollToSection} />
         <WebformConsent />
         <VoiceAgentDemo />
         <MessageSamplesCarousel />
