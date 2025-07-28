@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, Phone } from "lucide-react";
+import { Check, RefreshCw } from "lucide-react";
 
 const VoiceAgentDemo = () => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -54,19 +54,15 @@ const VoiceAgentDemo = () => {
   }, []);
 
   return (
-    <Card id="voice-agent-demo" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-      <CardHeader>
-        <CardTitle className="text-3xl font-bold text-primary flex items-center justify-between">
-          <span className="flex items-center gap-3">
-            <Phone className="h-6 w-6" />
-            Voice Agent Opt-In Demo
-          </span>
-          <Button onClick={startAnimation} variant="outline" size="sm" disabled={isAnimating}>
-            {isAnimating ? "Playing..." : "Replay Demo"}
-          </Button>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-8">
+    <div id="voice-agent-demo" className="mb-12">
+      <div className="flex items-center justify-between mb-8">
+        <h2 className="text-3xl font-bold text-primary">Voice agent opt-in demo</h2>
+        <Button onClick={startAnimation} variant="outline" size="sm" disabled={isAnimating} className="flex items-center gap-2">
+          <RefreshCw className="h-4 w-4" />
+          {isAnimating ? "Playing..." : "Replay demo"}
+        </Button>
+      </div>
+      <div className="p-8">
         <div className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-lg p-6 min-h-[400px] border border-slate-200 shadow-inner">
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
@@ -95,8 +91,8 @@ const VoiceAgentDemo = () => {
               </div>
             </div>}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 };
 

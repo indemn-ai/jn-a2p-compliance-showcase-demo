@@ -31,31 +31,23 @@ const FeaturesNavigation = ({ scrollToSection }: FeaturesNavigationProps) => {
   return (
     <div className="mb-12">
       <div className="grid md:grid-cols-3 gap-6">
-        {features.map((feature) => {
-          const Icon = feature.icon;
-          return (
-            <Card key={feature.id} className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
-              <CardContent className="p-6 text-center">
-                <div className="mb-4 flex justify-center">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                  {feature.description}
-                </p>
-                <Button 
-                  onClick={() => scrollToSection(feature.id)}
-                  className="w-full"
-                  variant="outline"
-                >
-                  View Details
-                </Button>
-              </CardContent>
-            </Card>
-          );
-        })}
+        {features.map((feature) => (
+          <Card key={feature.id} className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
+            <CardContent className="p-6 text-left">
+              <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+              <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                {feature.description}
+              </p>
+              <Button 
+                onClick={() => scrollToSection(feature.id)}
+                className="w-fit"
+                variant="outline"
+              >
+                View details
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </div>
   );

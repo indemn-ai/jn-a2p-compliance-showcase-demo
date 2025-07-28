@@ -24,37 +24,26 @@ const ComplianceOverview = ({
   ];
   return (
     <div className="mb-12">
-      <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-3xl font-bold text-primary flex items-center gap-3">
-            <Check className="h-6 w-6" />
-            How We Achieve Compliance
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-8">
-          <div className="bg-gray-50 rounded-lg p-6">
-            <div className="space-y-6">
-              {complianceAchievements.map((achievement, index) => (
-                <div key={index} className="border rounded-lg p-6 bg-white">
-                  <h3 className="text-2xl font-bold mb-2 text-primary">{achievement.field}</h3>
-                  <p className="text-gray-600 mb-4">{achievement.description}</p>
-                  <div className="space-y-2">
-                    <h4 className="font-semibold text-gray-800">Our Achievements:</h4>
-                    <ul className="space-y-2">
-                      {achievement.achievements.map((item, achIndex) => (
-                        <li key={achIndex} className="flex items-start gap-3">
-                          <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-gray-700">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
+      <h2 className="text-3xl font-bold text-primary mb-8">How we achieve compliance</h2>
+      <div className="space-y-6">
+        {complianceAchievements.map((achievement, index) => (
+          <div key={index} className="p-6">
+            <h3 className="text-2xl font-bold mb-2 text-primary">{achievement.field}</h3>
+            <p className="text-gray-600 mb-4">{achievement.description}</p>
+            <div className="space-y-2">
+              <h4 className="font-semibold text-gray-800">Our achievements:</h4>
+              <ul className="space-y-2">
+                {achievement.achievements.map((item, achIndex) => (
+                  <li key={achIndex} className="flex items-start gap-3">
+                    <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        ))}
+      </div>
     </div>
   );
 };

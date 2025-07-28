@@ -34,14 +34,9 @@ const MessageSamplesCarousel = () => {
   ];
 
   return (
-    <Card id="message-samples" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-      <CardHeader>
-        <CardTitle className="text-3xl font-bold text-primary flex items-center gap-3">
-          <MessageSquare className="h-6 w-6" />
-          Confirmation Message Examples
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-8">
+    <div id="message-samples" className="mb-12">
+      <h2 className="text-3xl font-bold text-primary mb-8">Confirmation message examples</h2>
+      <div className="p-8">
         <Carousel 
           className="w-full max-w-5xl mx-auto"
           opts={{
@@ -124,8 +119,8 @@ const MessageSamplesCarousel = () => {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 };
 

@@ -14,11 +14,11 @@ const HeroSection = () => {
         </a>
       </div>
       <div className="max-w-2xl">
-        <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20">
-          A2P 10DLC Compliance
+        <Badge className="mb-4 bg-primary/10 text-primary text-sm">
+          A2P 10DLC compliance
         </Badge>
         <h1 className="text-5xl font-bold mb-6 text-primary">
-          Voice Agent SMS Compliance Demonstration
+          Voice agent SMS compliance demonstration
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed">
           Comprehensive overview of how our voice agent technology achieves A2P 10DLC campaign compliance 
