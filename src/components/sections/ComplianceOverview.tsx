@@ -25,8 +25,8 @@ const ComplianceOverview = ({
   return (
     <div className="mb-12">
       <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardHeader className="bg-primary text-primary-foreground rounded-t-lg">
-          <CardTitle className="text-3xl font-bold flex items-center gap-3">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center gap-3">
             <Check className="h-6 w-6" />
             How We Achieve Compliance
           </CardTitle>
