@@ -19,8 +19,8 @@ const Index = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
       <div className="container mx-auto px-6 py-12">
         <HeroSection />
-        <ComplianceOverview scrollToSection={scrollToSection} />
         <FeaturesNavigation scrollToSection={scrollToSection} />
+        <ComplianceOverview scrollToSection={scrollToSection} />
         <WebformConsent />
         <VoiceAgentDemo />
         <MessageSamplesCarousel />

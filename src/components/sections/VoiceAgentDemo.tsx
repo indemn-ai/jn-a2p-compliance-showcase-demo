@@ -56,10 +56,10 @@ const VoiceAgentDemo = () => {
   return (
     <Card id="voice-agent-demo" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
       <CardHeader className="bg-primary text-primary-foreground rounded-t-lg">
-        <CardTitle className="text-2xl flex items-center justify-between">
+        <CardTitle className="text-3xl font-bold flex items-center justify-between">
           <span className="flex items-center gap-3">
             <Phone className="h-6 w-6" />
-            Voice Agent Consent Protocol
+            Voice Agent Opt-In Demo
           </span>
           <Button onClick={startAnimation} variant="secondary" size="sm" disabled={isAnimating} className="bg-white/20 hover:bg-white/30 text-white border-white/30">
             {isAnimating ? "Playing..." : "Replay Demo"}

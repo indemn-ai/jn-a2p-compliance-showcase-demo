@@ -11,19 +11,19 @@ const FeaturesNavigation = ({ scrollToSection }: FeaturesNavigationProps) => {
     {
       id: "webform-consent",
       title: "Webform Consent",
-      description: "Review proper SMS opt-in implementation with required disclosures",
+      description: "Multiple touchpoints for consent collection through client webforms",
       icon: FileText
     },
     {
       id: "voice-agent-demo", 
       title: "Voice Agent Opt-In",
-      description: "Watch our voice agent obtain proper customer consent",
+      description: "During voice calls, agents obtain explicit consent for SMS communications",
       icon: Phone
     },
     {
       id: "message-samples",
       title: "Confirmation Messages", 
-      description: "Explore compliant SMS message examples and templates",
+      description: "Immediate confirmation with all required disclosures and opt-out instructions",
       icon: MessageSquare
     }
   ];

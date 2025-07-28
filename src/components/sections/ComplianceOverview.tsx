@@ -22,68 +22,40 @@ const ComplianceOverview = ({
       achievements: ["Comprehensive program description in every confirmation (\"for enhanced customer service interaction\")", "Customer care contact information visible online (Voice AI phone number with 24-7 availability)", "Opt-out instructions included in all messages (\"Reply STOP to opt out\")", "Messaging context clearly disclosed (only ever \"in the context of live or recently completed conversations where we have obtained your consent\")", "Standard \"Message and data rates may apply\" disclosure in every confirmation"]
     }
   ];
-  return <div className="mb-12">
-      {/* Card container with accordion */}
+  return (
+    <div className="mb-12">
       <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="compliance-details" className="border-none">
-            <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg relative">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <CardTitle className="text-2xl flex items-center justify-between w-full">
-                  <span className="flex items-center gap-3">
-                    <Check className="h-6 w-6" />
-                    How We Achieve Compliance
-                  </span>
-                  <Plus className="h-5 w-5 shrink-0 transition-transform duration-200 data-[state=open]:rotate-45" />
-                </CardTitle>
-              </AccordionTrigger>
-            </CardHeader>
-
-            {/* Static compliance methods grid - always visible within the card */}
-            <div className="p-8">
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="text-center p-6 rounded-lg bg-gray-50 border border-gray-300 cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => scrollToSection('webform-consent')}>
-                  <MessageSquare className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-                  <h3 className="font-semibold text-lg mb-2">Webform Consent</h3>
-                  <p className="text-gray-600">Multiple touchpoints for consent collection through client webforms</p>
-                </div>
-                <div onClick={() => scrollToSection('voice-agent-demo')} className="text-center p-6 rounded-lg border border-blue-100 cursor-pointer transition-colors bg-blue-25">
-                  <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                  <h3 className="font-semibold text-lg mb-2">Voice Agent Opt-In</h3>
-                  <p className="text-gray-600">During voice calls, agents obtain explicit consent for SMS communications</p>
-                </div>
-                <div className="text-center p-6 rounded-lg bg-purple-50 border border-purple-200 cursor-pointer hover:bg-purple-100 transition-colors" onClick={() => scrollToSection('message-samples')}>
-                  <Check className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-                  <h3 className="font-semibold text-lg mb-2">Confirmation Messages</h3>
-                  <p className="text-gray-600">Immediate confirmation with all required disclosures and opt-out instructions</p>
-                </div>
-              </div>
-            </div>
-
-            <AccordionContent className="p-0">
-              <CardContent className="p-8 pt-0">
-                <div className="bg-gray-50 rounded-lg p-6">
-                  <div className="space-y-6">
-                    {complianceAchievements.map((achievement, index) => <div key={index} className="border rounded-lg p-6 bg-white">
-                        <h3 className="font-bold text-xl mb-2 text-indigo-700">{achievement.field}</h3>
-                        <p className="text-gray-600 mb-4">{achievement.description}</p>
-                        <div className="space-y-2">
-                          <h4 className="font-semibold text-gray-800">Our Achievements:</h4>
-                          <ul className="space-y-2">
-                            {achievement.achievements.map((item, achIndex) => <li key={achIndex} className="flex items-start gap-3">
-                                <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                                <span className="text-gray-700">{item}</span>
-                              </li>)}
-                          </ul>
-                        </div>
-                      </div>)}
+        <CardHeader className="bg-primary text-primary-foreground rounded-t-lg">
+          <CardTitle className="text-3xl font-bold flex items-center gap-3">
+            <Check className="h-6 w-6" />
+            How We Achieve Compliance
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-8">
+          <div className="bg-gray-50 rounded-lg p-6">
+            <div className="space-y-6">
+              {complianceAchievements.map((achievement, index) => (
+                <div key={index} className="border rounded-lg p-6 bg-white">
+                  <h3 className="text-2xl font-bold mb-2 text-primary">{achievement.field}</h3>
+                  <p className="text-gray-600 mb-4">{achievement.description}</p>
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-gray-800">Our Achievements:</h4>
+                    <ul className="space-y-2">
+                      {achievement.achievements.map((item, achIndex) => (
+                        <li key={achIndex} className="flex items-start gap-3">
+                          <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                          <span className="text-gray-700">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-              </CardContent>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+              ))}
+            </div>
+          </div>
+        </CardContent>
       </Card>
-    </div>;
+    </div>
+  );
 };
 export default ComplianceOverview;

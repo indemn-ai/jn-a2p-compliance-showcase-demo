@@ -36,9 +36,9 @@ const MessageSamplesCarousel = () => {
   return (
     <Card id="message-samples" className="mb-12 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
       <CardHeader className="bg-primary text-primary-foreground rounded-t-lg">
-        <CardTitle className="text-2xl flex items-center gap-3">
+        <CardTitle className="text-3xl font-bold flex items-center gap-3">
           <MessageSquare className="h-6 w-6" />
-          SMS Message Samples
+          Confirmation Message Examples
         </CardTitle>
       </CardHeader>
       <CardContent className="p-8">
